@@ -47,8 +47,6 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
+    // Compile with the active JDK while options.release keeps bytecode and APIs at Java 21.
     withSourcesJar()
 }
