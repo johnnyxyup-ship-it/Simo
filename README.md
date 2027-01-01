@@ -12,7 +12,7 @@ The repository includes a tiny initializer so the empty starter project can be b
 
 ## Build locally
 
-Install JDK 21 and Gradle 9.2.1 or newer, then run:
+Install JDK 25 (for Gradle/Loom), JDK 21 (for the Minecraft mod toolchain), and Gradle 9.2.1 or newer, then run:
 
 ```bash
 gradle build
