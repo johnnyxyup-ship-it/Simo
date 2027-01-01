@@ -15,11 +15,18 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v6
 
-      - name: Set up Java 21
+      - name: Install Java 21 toolchain for Minecraft
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
+          set-default: false
+
+      - name: Set Java 25 as Gradle runtime
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
