@@ -1,4 +1,4 @@
-name: Build Simo Fabric Mod
+name: Build Rudeus Boss Fabric Mod
 
 on:
   push:
@@ -26,12 +26,30 @@ jobs:
         with:
           gradle-version: "9.9.4"
 
+      - name: Extract uploaded Rudeus source
+        run: |
+          test -f rudeus_boss_update.zip
+          unzip -o rudeus_boss_update.zip -d .
+          test -f build.gradle
+          test -f gradle.properties
+          test -f src/main/resources/fabric.mod.json
+          # Pin the stable Loom release while keeping the source's Java 21 bytecode target.
+          sed -i 's/^loom_version=.*/loom_version=1.20.2/' gradle.properties
+
       - name: Compile and remap the mod
         run: gradle build --no-daemon
 
-      - name: Upload compiled JAR files
+      - name: Stage installable mod JAR
+        run: |
+          mkdir -p dist
+          find build/libs -maxdepth 1 -type f -name '*.jar' \
+            ! -name '*-dev.jar' ! -name '*-sources.jar' \
+            -exec cp {} dist/ \;
+          test -n "$(find dist -maxdepth 1 -type f -name '*.jar' -print -quit)"
+
+      - name: Upload compiled JAR
         uses: actions/upload-artifact@v4
         with:
-          name: simo-fabric-1.21.11
-          path: build/libs/*.jar
+          name: rudeus-boss-fabric-1.21.11
+          path: dist/*.jar
           if-no-files-found: error
