@@ -1,25 +1,11 @@
-# Simo
+# Rudeus Boss — Fabric 1.21.11
 
-A Fabric mod project targeting Minecraft **1.21.11** and **Java 21**.
+This repository builds the uploaded `rudeus_boss_update.zip` source project for Minecraft 1.21.11 and Java 21.
 
-## Add your source code
+## Automated build
 
-- Put common mod code in `src/main/java/`.
-- Put client-only code in `src/client/java/`.
-- Keep mod metadata and assets in `src/main/resources/`.
+Every push, pull request, or manual workflow dispatch runs the GitHub Actions build. The workflow extracts the source archive, pins a stable Fabric Loom release, compiles the project with Java 21 bytecode compatibility, and uploads the installable remapped mod JAR.
 
-The repository includes a tiny initializer so the empty starter project can be built immediately. Replace or extend it when adding the actual Simo features.
+Open the **Actions** tab and download the `rudeus-boss-fabric-1.21.11` artifact from a successful run.
 
-## Build locally
-
-Install JDK 25 and Gradle 9.2.1 or newer, then run. The build compiles with `--release 21`, so the mod remains Java 21-compatible:
-
-```bash
-gradle build
-```
-
-The installable, remapped mod JAR is written to `build/libs/simo-<version>.jar`. Do not install the `-dev.jar` or `-sources.jar` files.
-
-## Automatic builds
-
-Every push and pull request runs the GitHub Actions build. Open the workflow run and download the `simo-fabric-1.21.11` artifact to get the compiled JAR.
+The output JAR is the file without `-dev` or `-sources` in its name. Install Fabric Loader, Fabric API, and GeckoLib 5.4.4+ for Minecraft 1.21.11 alongside the mod.
